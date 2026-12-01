@@ -60,6 +60,7 @@ publishes:
 | `app/src/desktopMain/kotlin/io/github/youndie/pyatiletka/app/desktop/` | `GitHubSnapshotSource`, `TokenFinder`, `FileSnapshotCache`, `SettingsFile`, `SettingsModel`, `DesktopGraph`, `DesktopSettings` (экран настроек в окне, по `Navigator`) |
 | `app/src/wasmJsMain/kotlin/io/github/youndie/pyatiletka/app/BrowserSnapshot.kt` | `window.fetch` для `snapshot.json` |
 | `app/src/wasmJsMain/resources/index.html` | страница, фон — бумага plakat, чтобы не мигал шов до первого кадра |
+| `app/src/wasmJsMain/resources/webkit-tail-call-fix.js` | обход бага WebKit 329421: без него Safari и все браузеры iOS 27.2.x рисуют белую страницу; подключается до `pyatiletka.js`, убрать после iOS 27.3 |
 | `app/src/desktopTest/kotlin/io/github/youndie/pyatiletka/app/` | `BothSkinsTest` — оба кита рисуют название |
 
 ## 3. Как устроено
