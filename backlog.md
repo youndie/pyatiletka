@@ -33,13 +33,11 @@
 
 <!-- BEGIN INDEX -->
 
-## Open (1)
+## Open (0)
 
-| Task | | Priority | Size | Blocked by |
-|---|---|---|---|---|
-| [B-20](docs/backlog/B-20-two-week-trial-verdict.md) `[?]` | Итог обкатки: две недели ежедневного использования | P1 | S | B-15, B-17, B-18 |
+No open tasks.
 
-## Closed (30)
+## Closed (31)
 
 **Риски**
 
@@ -76,6 +74,7 @@
 - [B-17](docs/backlog/B-17-publish-page-and-hourly-snapshot.md) `[x]` - Страница: сборка в gh-pages, снимок раз в час
 - [B-18](docs/backlog/B-18-desktop-installed-app.md) `[x]` - Десктоп: установленное приложение на машине владельца
 - [B-19](docs/backlog/B-19-link-from-kotlin-website.md) `[x]` - Ссылка на страницу с kotlin.website
+- [B-20](docs/backlog/B-20-two-week-trial-verdict.md) `[x]` - Итог обкатки: две недели ежедневного использования
 - [B-23](docs/backlog/B-23-scroll-whole-board.md) `[x]` - Широкая доска: прокручивается всё под шапкой, а не только список
 - [B-24](docs/backlog/B-24-summary-counters-plural.md) `[x]` - Счётчики сводки не согласуются с числом: «0 красный main»
 - [B-25](docs/backlog/B-25-plakat-phone-summary-clipped.md) `[x]` - plakat, узкий: подпись «План выполнен на» срезана сверху, фильтр «Ждут меня» обрезан на 375
