@@ -2,11 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "The portfolio's configuration, extended by name rather than copied: sborka's `default.json` (the Monday batch, the kotlin / kotlinx / sborka / ci-actions groups, the stack held until Kotlin 2.5.20, majors to a human). The harness preset is second because package rules are concatenated in the order the presets are named; its precondition holds here — both jobs of check.yaml run on `pull_request`.",
-    "One rule of this repository's own: the two kits are offered at any time, not on Monday. The board exists to be the kits' first consumer (research D4): it took each kit's first release from Maven Central (B-31), and every build a kit's `main` publishes to reposilite after it — the next release's `0.1.1.<build>` — has to reach the board the day it is published, not at the end of the week (B-05)."
+    "One rule of this repository's own: the two kits are offered at any time, not on Monday. The board exists to be the kits' first consumer (research D4): it took each kit's first release from Maven Central (B-31), and every build a kit's `main` publishes to reposilite after it — the next release's `0.1.1.<build>` — has to reach the board the day it is published, not at the end of the week (B-05).",
+    "sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both of its preconditions were checked on `main` that day: a pull request runs the build, and a merge to `main` deploys nothing by itself. A rule below the extends that names one of these artefacts still wins."
   ],
   "extends": [
     "github>youndie/sborka",
-    "github>youndie/sborka:automerge-harness"
+    "github>youndie/sborka:automerge-harness",
+    "github>youndie/sborka:automerge-own"
   ],
   "packageRules": [
     {
