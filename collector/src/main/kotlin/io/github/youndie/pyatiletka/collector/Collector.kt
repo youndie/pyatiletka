@@ -131,17 +131,21 @@ class Collector(
                 )
             }
         when (response.status) {
-            HttpStatusCode.OK -> Unit
+            HttpStatusCode.OK -> {}
 
-            HttpStatusCode.Unauthorized -> throw CollectException(
-                CollectFailure.TokenRejected,
-                "GitHub refused the token (401)",
-            )
+            HttpStatusCode.Unauthorized -> {
+                throw CollectException(
+                    CollectFailure.TokenRejected,
+                    "GitHub refused the token (401)",
+                )
+            }
 
-            else -> throw CollectException(
-                CollectFailure.GitHubRefused,
-                "GitHub answered ${response.status.value} for $owner",
-            )
+            else -> {
+                throw CollectException(
+                    CollectFailure.GitHubRefused,
+                    "GitHub answered ${response.status.value} for $owner",
+                )
+            }
         }
         return response.bodyAsText()
     }
