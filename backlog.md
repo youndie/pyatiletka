@@ -37,7 +37,7 @@
 
 No open tasks.
 
-## Closed (31)
+## Closed (32)
 
 **Риски**
 
@@ -84,6 +84,7 @@ No open tasks.
 - [B-29](docs/backlog/B-29-toon-kit-0-1-0-43.md) `[x]` - toon-core 0.1.0.43: обходы toon-ui#30–#37 и #42 заменены API кита
 - [B-30](docs/backlog/B-30-kits-release-candidates.md) `[x]` - plakat-core 0.1.0.26 и toon-core 0.1.0.50: последние обходы китов сняты
 - [B-31](docs/backlog/B-31-kits-from-central.md) `[x]` - plakat-core и toon-core 0.1.0 с Maven Central
+- [B-32](docs/backlog/B-32-summary-as-text-next-to-the-page.md) `[x]` - Сводка текстом рядом со страницей: summary.md
 
 <!-- END INDEX -->
 

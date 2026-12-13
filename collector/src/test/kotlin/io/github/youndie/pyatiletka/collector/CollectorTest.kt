@@ -237,6 +237,26 @@ class CollectorTest {
             assertTrue(log.none { "t" == it }, "the token is never logged")
         }
 
+    // B-32: `--summary` writes the same snapshot as text next to it.
+    @Test
+    fun theCliWritesTheSummaryNextToTheSnapshot() =
+        runTest {
+            val out = File.createTempFile("snapshot", ".json").apply { deleteOnExit() }
+            val summary = File.createTempFile("summary", ".md").apply { deleteOnExit() }
+            val gitHub = FakeGitHub { _, _ -> page(repoJson("a", backlog = index), repoJson("b")) }
+            val code =
+                runCollect(
+                    listOf("--owner", "youndie", "--public-only", "--out", out.path, "--summary", summary.path),
+                    mapOf("GITHUB_TOKEN" to "t"),
+                    gitHub.client,
+                ) {}
+            assertEquals(0, code)
+            val text = summary.readText()
+            assertTrue(text.startsWith("# Пятилетка\n"), text)
+            assertTrue("| [youndie/a](" in text && "| [youndie/b](" in text, text)
+            assertTrue("[B-02 Ask the owner](" in text, text)
+        }
+
     @Test
     fun theCliRefusesAPrivateLeakAndWritesNothing() =
         runTest {
