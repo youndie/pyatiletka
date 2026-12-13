@@ -64,6 +64,9 @@ There is no server, and the board only reads: it never merges, re-runs or commen
 
 - **Web** (wasmJs): the page reads a `snapshot.json` that an hourly workflow collects and publishes
   next to it on GitHub Pages. Public repositories only.
+- **Text**: the same run publishes the board as Markdown,
+  [`summary.md`](https://youndie.github.io/pyatiletka/summary.md), for a browser without WebGL2, a
+  script or an assistant: the summary, every repository in the board's order, and what needs attention.
 - **Desktop** (JVM): the app collects the snapshot itself, on a timer and on demand. It uses your
   GitHub token from `gh auth token` or `PYATILETKA_GITHUB_TOKEN`. The token is never written to disk
   or to a log, and there is no field to type it in.
@@ -74,7 +77,7 @@ There is no server, and the board only reads: it never merges, re-runs or commen
 ./gradlew :app:run                                 # the desktop window
 ./gradlew :app:wasmJsBrowserDevelopmentRun         # the page, served locally
 ./gradlew :collector:installDist                   # the snapshot collector, as a CLI
-collector/build/install/collector/bin/collector --owner <login> --public-only --out snapshot.json
+collector/build/install/collector/bin/collector --owner <login> --public-only --out snapshot.json --summary summary.md
 ```
 
 JDK 25. The checks CI runs are `./gradlew check` and `make check` (the documentation gate).

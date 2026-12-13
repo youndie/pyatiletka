@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 # Publishes into the gh-pages branch as one commit with no history (B-17). The page workflow passes
-# the built page; the snapshot workflow passes snapshot.json alone. Whatever a call does not pass is
-# kept from the branch as it is now, so the page and the snapshot never overwrite each other, as long
-# as no two calls run at once, which the workflows' shared `concurrency: gh-pages` group sees to.
+# the built page; the snapshot workflow passes snapshot.json and its text, summary.md (B-32). Whatever
+# a call does not pass is kept from the branch as it is now, so the page and the snapshot never
+# overwrite each other, as long as no two calls run at once, which the workflows' shared
+# `concurrency: gh-pages` group sees to.
 #
-#   publish-to-pages.sh page <dir>          the page: everything but snapshot.json comes from <dir>
-#   publish-to-pages.sh snapshot <file>     the snapshot: snapshot.json comes from <file>
+#   publish-to-pages.sh page <dir>                    the page: everything but the snapshot's files comes from <dir>
+#   publish-to-pages.sh snapshot <file> [<summary>]   the snapshot: snapshot.json from <file>, summary.md from <summary>
 set -euo pipefail
 
 what=$1
 from=$2
+summary=${3:-}
+# What the snapshot workflow owns on the branch: the page workflow keeps these as they are.
+snapshot_files="snapshot.json summary.md"
 work=$(mktemp -d)
 git_dir=$(git rev-parse --absolute-git-dir)
 index=$(mktemp)
@@ -26,20 +30,20 @@ fi
 
 case "$what" in
   page)
-    keep=""
-    if [ -f "$work/snapshot.json" ]; then
-      keep=$(mktemp)
-      cp "$work/snapshot.json" "$keep"
-    fi
+    keep=$(mktemp -d)
+    for f in $snapshot_files; do
+      if [ -f "$work/$f" ]; then cp "$work/$f" "$keep/$f"; fi
+    done
     find "$work" -mindepth 1 -delete
     cp -R "$from"/. "$work"/
-    if [ -n "$keep" ]; then cp "$keep" "$work/snapshot.json"; fi
+    cp -R "$keep"/. "$work"/
     ;;
   snapshot)
     cp "$from" "$work/snapshot.json"
+    if [ -n "$summary" ]; then cp "$summary" "$work/summary.md"; fi
     ;;
   *)
-    echo "usage: publish-to-pages.sh page <dir> | snapshot <file>" >&2
+    echo "usage: publish-to-pages.sh page <dir> | snapshot <file> [<summary>]" >&2
     exit 2
     ;;
 esac

@@ -10,6 +10,7 @@ depends_on:
   - GitHub GraphQL API
 publishes:
   - snapshot.json
+  - summary.md
 ---
 
 # collector
@@ -26,7 +27,9 @@ publishes:
 - **CLI** для scheduled workflow: `collector --owner <login> --public-only --out snapshot.json`
   пишет файл, который публикуется в `gh-pages` ([endpoint-snapshot](../api/endpoint-snapshot.md)).
   Перед записью CLI читает снимок обратно `readSnapshot` из `core`: файл, который доска не прочтёт,
-  не остаётся лежать как удачный.
+  не остаётся лежать как удачный. С `--summary summary.md` CLI пишет рядом тот же снимок текстом —
+  `summaryMarkdown` из `core` ([B-32](../backlog/B-32-summary-as-text-next-to-the-page.md)), только
+  после того, как сам снимок записан.
 
 **Не делает:** не пишет в GitHub (доска только читает), не хранит токен, не держит кэш —
 кэш снимка у [app](app.md).
@@ -79,7 +82,7 @@ publishes:
 ## 5. Инфраструктура и выкладка
 
 - Workflow `snapshot` (`.github/workflows/snapshot.yaml`) раз в час запускает CLI с
-  `--public-only` под `GITHUB_TOKEN` репозитория и кладёт `snapshot.json` в `gh-pages`
+  `--public-only` под `GITHUB_TOKEN` репозитория и кладёт `snapshot.json` и `summary.md` в `gh-pages`
   ([B-17](../backlog/B-17-publish-page-and-hourly-snapshot.md)). Запускает его будильник на WSL-машине
   (`scripts/snapshot-alarm.sh`: cron в :07 вызывает `gh workflow run`), потому что расписание GitHub
   на этом аккаунте не срабатывает; строка `schedule` в :23 оставлена запасной. Ветка — один коммит без истории:

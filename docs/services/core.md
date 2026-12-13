@@ -49,6 +49,7 @@ publishes: []
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/Completion.kt` | план, выполнение, «ждут» |
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/Board.kt` | `summarize`, `boardOrder`, `BoardFilter`, `boardRows` |
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/RepoCard.kt` | `cardPullRequests`, `cardItems`, `isQuiet` |
+| `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/SummaryMarkdown.kt` | `summaryMarkdown`: доска текстом для `summary.md` ([B-32](../backlog/B-32-summary-as-text-next-to-the-page.md)) |
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/screen/` | типы состояний экранов: `BoardUiState`, `RepoUiState` и `repoUiState`, `SettingsUiState`, `Problem`, `TokenSource` |
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/sample/SampleBoardStates.kt` | состояния доски на примерных данных — фикстуры обоих скинов |
 | `core/src/commonMain/kotlin/io/github/youndie/pyatiletka/core/sample/SampleSnapshot.kt` | примерные данные экранов — источник тестов состояний и эталонов |
