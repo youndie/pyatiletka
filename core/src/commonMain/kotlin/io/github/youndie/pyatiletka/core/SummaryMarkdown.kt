@@ -112,16 +112,11 @@ private fun planCell(plan: Plan): String =
     when (plan.form) {
         PlanForm.Flat -> Texts.PLAN_FLAT
         PlanForm.None -> Texts.PLAN_NONE
-        PlanForm.Items -> {
-            val counts = plan.counts
-            val percent = counts?.percent
-            when {
-                counts == null -> Texts.PLAN_NONE
-                percent == null -> Texts.doneOf(counts)
-                else -> Texts.planCell(counts, percent)
-            }
-        }
+        PlanForm.Items -> plan.counts?.let { countedCell(it) } ?: Texts.PLAN_NONE
     }
+
+private fun countedCell(counts: PlanCounts): String =
+    counts.percent?.let { Texts.planCell(counts, it) } ?: Texts.doneOf(counts)
 
 /** Text from GitHub inside a link or a table: one line, and no character Markdown would take for its own. */
 internal fun oneLine(text: String): String =
